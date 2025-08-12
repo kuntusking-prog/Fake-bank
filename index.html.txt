@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NovaTrust Online Banking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <h2>NovaTrust Bank</h2>
+    <input type="text" id="username" placeholder="User ID">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="dashboard" id="dashboard" style="display:none;">
+    <h2>Welcome, <span id="userNameDisplay"></span></h2>
+    <p>Account Balance: <span id="balance">$12,540.00</span></p>
+
+    <h3>Make a Transfer</h3>
+    <input type="text" id="recipient" placeholder="Recipient Name">
+    <input type="number" id="amount" placeholder="Amount">
+    <button onclick="makeTransfer()">Send</button>
+
+    <h3>Transaction History</h3>
+    <ul id="transactions"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

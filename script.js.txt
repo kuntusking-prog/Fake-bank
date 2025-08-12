@@ -1,0 +1,33 @@
+function login() {
+  let username = document.getElementById('username').value;
+  let password = document.getElementById('password').value;
+
+  if (username && password) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    document.getElementById('userNameDisplay').innerText = username;
+  } else {
+    alert('Enter username & password');
+  }
+}
+
+function makeTransfer() {
+  let recipient = document.getElementById('recipient').value;
+  let amount = document.getElementById('amount').value;
+
+  if (recipient && amount > 0) {
+    let date = new Date().toLocaleString();
+    let transaction = `${date} - Sent $${amount} to ${recipient}`;
+
+    let li = document.createElement('li');
+    li.textContent = transaction;
+    document.getElementById('transactions').appendChild(li);
+
+    alert(`Transfer Successful!\nReceipt ID: ${Math.floor(Math.random()*1000000)}`);
+    
+    document.getElementById('recipient').value = '';
+    document.getElementById('amount').value = '';
+  } else {
+    alert('Please enter all transfer details');
+  }
+}
